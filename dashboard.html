@@ -1,0 +1,805 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="th"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Rental Dashboard&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body class="bg-slate-50 text-slate-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Topbar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header class="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-slate-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="h-10 w-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold"&gt;RD&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="font-semibold leading-tight"&gt;Rental Dashboard&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-xs text-slate-500"&gt;คำนวณค่าเช่า/น้ำ/ไฟ • ใบเสร็จ • QR พร้อมเพย์ • สถานะชำระ&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="btnAddTenant" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-sm hover:bg-slate-800"&gt;+ เพิ่มผู้เช่า&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="btnNewBill" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm hover:bg-emerald-500"&gt;+ สร้างบิล&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="btnExport" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm hover:bg-slate-50"&gt;Export JSON&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm hover:bg-slate-50 cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Import JSON</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="importFile" type="file" accept="application/json" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="max-w-7xl mx-auto px-4 py-6 space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Settings --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="bg-white rounded-2xl border border-slate-200 p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-wrap items-center justify-between gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="font-semibold"&gt;ตั้งค่าเรท&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-sm text-slate-500"&gt;ค่าน้ำ / ค่าไฟ / พร้อมเพย์&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-wrap gap-3 items-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="text-xs text-slate-500"&gt;ค่าน้ำ (บาท/หน่วย)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="waterRate" type="number" min="0" step="0.01" class="mt-1 w-40 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="text-xs text-slate-500"&gt;ค่าไฟ (บาท/หน่วย)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="elecRate" type="number" min="0" step="0.01" class="mt-1 w-40 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="text-xs text-slate-500"&gt;PromptPay (เบอร์/เลขบัตร/เลขภาษี)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="ppId" type="text" placeholder="เช่น 0812345678" class="mt-1 w-52 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="btnSaveSettings" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm"&gt;บันทึก&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- KPIs --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="grid grid-cols-1 md:grid-cols-4 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl border border-slate-200 p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-xs text-slate-500"&gt;ผู้เช่าทั้งหมด&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="kpiTenants" class="text-2xl font-bold mt-1"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl border border-slate-200 p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-xs text-slate-500"&gt;บิลเดือนนี้&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="kpiBills" class="text-2xl font-bold mt-1"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl border border-slate-200 p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-xs text-slate-500"&gt;ยอดค้างชำระ (เดือนนี้)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="kpiUnpaid" class="text-2xl font-bold mt-1"&gt;฿0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl border border-slate-200 p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-xs text-slate-500"&gt;ยอดชำระแล้ว (เดือนนี้)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="kpiPaid" class="text-2xl font-bold mt-1"&gt;฿0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tables --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="grid grid-cols-1 lg:grid-cols-2 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Tenants --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-4 border-b border-slate-200 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="font-semibold"&gt;ผู้เช่า&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-xs text-slate-500"&gt;จัดการที่ดิน/สัญญา/ค่าเช่า&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="tenantSearch" placeholder="ค้นหา..." class="px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300 w-48"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="overflow-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;table class="min-w-full text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;thead class="text-xs text-slate-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;tr class="border-b"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-left py-2 pr-3"&gt;ชื่อ&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-left py-2 pr-3"&gt;ที่อยู่/แปลง&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-right py-2 pr-3"&gt;ค่าเช่า/เดือน&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-right py-2"&gt;จัดการ&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;tbody id="tenantTbody"&gt;&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Bills --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-4 border-b border-slate-200 flex items-center justify-between gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="font-semibold"&gt;บิล &amp; สถานะชำระ&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-xs text-slate-500"&gt;คำนวณน้ำ/ไฟ + QR พร้อมเพย์&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="billMonth" type="month" class="px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="billStatusFilter" class="px-3 py-2 rounded-xl border border-slate-200 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="all"&gt;ทั้งหมด&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="unpaid"&gt;ค้างชำระ&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="paid"&gt;ชำระแล้ว&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="overflow-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;table class="min-w-full text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;thead class="text-xs text-slate-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;tr class="border-b"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-left py-2 pr-3"&gt;เลขที่&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-left py-2 pr-3"&gt;ผู้เช่า&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-right py-2 pr-3"&gt;ยอดรวม&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-left py-2 pr-3"&gt;สถานะ&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-right py-2"&gt;ดู&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;tbody id="billTbody"&gt;&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Receipt / Preview --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="bg-white rounded-2xl border border-slate-200 p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-wrap items-center justify-between gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="font-semibold"&gt;ใบเสร็จ / ใบแจ้งหนี้ (Preview)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-xs text-slate-500"&gt;เลือกบิลทางขวาเพื่อแสดงรายละเอียด + QR พร้อมเพย์&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="btnPrint" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm"&gt;พิมพ์&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="btnMarkPaid" class="px-3 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 text-sm"&gt;ทำเครื่องหมายว่าชำระแล้ว&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="btnMarkUnpaid" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm"&gt;ทำเป็นค้างชำระ&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="receipt" class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="lg:col-span-2 border border-slate-200 rounded-2xl p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-start justify-between gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="text-sm text-slate-500"&gt;ออกโดย&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="font-semibold"&gt;Rental Dashboard&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="text-sm text-slate-500"&gt;ใบเสร็จ/ใบแจ้งหนี้&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="text-sm text-slate-500"&gt;เลขที่&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="rNo" class="font-bold text-lg"&gt;-&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="rDate" class="text-sm text-slate-500"&gt;-&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;hr class="my-4"/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="text-xs text-slate-500"&gt;ผู้เช่า&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="rTenant" class="font-semibold"&gt;-&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="text-xs text-slate-500"&gt;ที่อยู่/แปลง&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="rAddress" class="font-semibold"&gt;-&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="text-xs text-slate-500"&gt;รอบบิล (เดือน)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="rMonth" class="font-semibold"&gt;-&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="text-xs text-slate-500"&gt;สถานะ&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="rStatus" class="font-semibold"&gt;-&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mt-4 overflow-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;table class="min-w-full text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;thead class="text-xs text-slate-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;tr class="border-b"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-left py-2 pr-3"&gt;รายการ&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-right py-2 pr-3"&gt;จำนวน&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-right py-2 pr-3"&gt;หน่วย/ราคา&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;th class="text-right py-2"&gt;รวม&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;tbody id="rItems"&gt;&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;tfoot&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;tr class="border-t"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;td colspan="3" class="text-right py-2 pr-3 font-semibold"&gt;ยอดรวม&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;td id="rTotal" class="text-right py-2 font-bold"&gt;฿0&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tfoot&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="rNote" class="mt-3 text-xs text-slate-500"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="border border-slate-200 rounded-2xl p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="font-semibold"&gt;สแกนเพื่อชำระเงิน&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-xs text-slate-500 mt-1"&gt;QR พร้อมเพย์ตามยอดบิล (ถ้าตั้งค่า PromptPay แล้ว)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mt-3 flex items-center justify-center bg-slate-50 rounded-2xl border border-slate-200 p-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;canvas id="qrCanvas" class="w-56 h-56"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mt-3 text-xs text-slate-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>PromptPay: &lt;span id="ppShow" class="font-semibold"&gt;-&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mt-2 text-xs text-slate-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>* หาก QR ไม่ขึ้น ให้ใส่ PromptPay แล้วกด “บันทึก”</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white rounded-2xl w-full max-w-xl border border-slate-200 shadow-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="p-4 border-b border-slate-200 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="modalTitle" class="font-semibold"&gt;-&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="modalClose" class="px-3 py-1 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm"&gt;ปิด&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="modalBody" class="p-4"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="modalFooter" class="p-4 border-t border-slate-200 flex justify-end gap-2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- Utilities ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const fmtTHB = (n) =&gt; new Intl.NumberFormat('th-TH', { style:'currency', currency:'THB' }).format(Number(n||0));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const pad = (n, w=3) =&gt; String(n).padStart(w,'0');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const todayISO = () =&gt; new Date().toISOString().slice(0,10);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const monthISO = () =&gt; new Date().toISOString().slice(0,7);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openModal(title, bodyHTML, footerButtons=[]) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('modalTitle').textContent = title;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('modalBody').innerHTML = bodyHTML;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const footer = document.getElementById('modalFooter');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>footer.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>footerButtons.forEach(btn =&gt; footer.appendChild(btn));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById('modal');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add('flex');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById('modal');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove('flex');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- Storage ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const KEY = "rental_dashboard_v1";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const defaultState = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>settings: { waterRate: 18, elecRate: 7, ppId: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tenants: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: crypto.randomUUID(), name: "ตัวอย่าง: คุณเอ", address: "แปลง A", rent: 3500 },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: crypto.randomUUID(), name: "ตัวอย่าง: คุณบี", address: "แปลง B", rent: 4200 },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bills: [],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>selectedBillId: null,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>billSeqByMonth: {} // { "2026-01": 1 }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadState() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const raw = localStorage.getItem(KEY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!raw) return structuredClone(defaultState);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const s = JSON.parse(raw);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// merge safe</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>...structuredClone(defaultState),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>...s,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>settings: { ...defaultState.settings, ...(s.settings||{}) },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tenants: Array.isArray(s.tenants) ? s.tenants : structuredClone(defaultState.tenants),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>bills: Array.isArray(s.bills) ? s.bills : [],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>billSeqByMonth: s.billSeqByMonth || {}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch { return structuredClone(defaultState); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let state = loadState();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- PromptPay QR (EMV) ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Generates PromptPay payload (supports phone 10 digits or national ID / tax ID 13 digits)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Reference format: EMVCo + PromptPay (00-01-29... etc.) + CRC16</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function crc16CCITT(str) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let crc = 0xFFFF;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; str.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>crc ^= (str.charCodeAt(i) &lt;&lt; 8);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let j = 0; j &lt; 8; j++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (crc &amp; 0x8000) crc = (crc &lt;&lt; 1) ^ 0x1021;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>else crc &lt;&lt;= 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>crc &amp;= 0xFFFF;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return crc.toString(16).toUpperCase().padStart(4,'0');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function tlv(id, value) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const len = String(value.length).padStart(2,'0');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return `${id}${len}${value}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function normalizePP(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const raw = String(id||"").replace(/\D/g,'');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (raw.length === 10) { // phone</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Thailand country code 66, remove leading 0</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return "0066" + raw.substring(1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (raw.length === 13) { // national id / tax id</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return raw;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function buildPromptPayPayload(ppId, amount) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const normalized = normalizePP(ppId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!normalized) return null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Merchant Account Information (Tag 29)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// AID: A000000677010111</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Tag 01 = 11 (PromptPay)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Tag 02 = mobile/national id</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const isPhone = normalized.startsWith("0066");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const proxyType = isPhone ? "01" : "02"; // commonly used; many implementations use 01 mobile / 02 national id</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const merchantInfo = tlv("00", "A000000677010111") + tlv("01", proxyType) + tlv("02", normalized);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let payload =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tlv("00","01") + <span class="Apple-converted-space">              </span>// Payload Format Indicator</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tlv("01","12") + <span class="Apple-converted-space">              </span>// Point of Initiation Method (12 = dynamic with amount)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tlv("29", merchantInfo) +<span class="Apple-converted-space">      </span>// Merchant Account Information</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tlv("53","764") +<span class="Apple-converted-space">              </span>// Transaction Currency (THB)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tlv("54", Number(amount).toFixed(2)) + // Amount</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tlv("58","TH") + <span class="Apple-converted-space">              </span>// Country Code</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tlv("59","RENTAL") + <span class="Apple-converted-space">          </span>// Merchant Name (short)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tlv("60","BANGKOK"); <span class="Apple-converted-space">          </span>// City (short)</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// CRC</p>
+<p class="p1"><span class="Apple-converted-space">      </span>payload += "6304";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>payload += crc16CCITT(payload);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return payload;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function renderQR(ppId, amount) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const canvas = document.getElementById('qrCanvas');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const payload = buildPromptPayPayload(ppId, amount);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!payload) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ctx = canvas.getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.clearRect(0,0,canvas.width,canvas.height);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.font = "14px sans-serif";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillText("ตั้งค่า PromptPay ก่อน", 10, 30);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>await QRCode.toCanvas(canvas, payload, { errorCorrectionLevel:'M', width: 240 });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- Rendering ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setSettingsUI() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('waterRate').value = state.settings.waterRate;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('elecRate').value = state.settings.elecRate;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('ppId').value = state.settings.ppId || "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('ppShow').textContent = state.settings.ppId || "-";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getCurrentMonthFilter() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const el = document.getElementById('billMonth');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return el.value || monthISO();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function computeKPIs() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const m = getCurrentMonthFilter();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const billsMonth = state.bills.filter(b =&gt; b.month === m);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const paid = billsMonth.filter(b =&gt; b.status === 'paid').reduce((s,b)=&gt;s+b.total,0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const unpaid = billsMonth.filter(b =&gt; b.status !== 'paid').reduce((s,b)=&gt;s+b.total,0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpiTenants').textContent = state.tenants.length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpiBills').textContent = billsMonth.length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpiPaid').textContent = fmtTHB(paid);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpiUnpaid').textContent = fmtTHB(unpaid);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderTenants() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const q = (document.getElementById('tenantSearch').value || "").toLowerCase().trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tbody = document.getElementById('tenantTbody');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tbody.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.tenants</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(t =&gt; !q || `${t.name} ${t.address}`.toLowerCase().includes(q))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.forEach(t =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const tr = document.createElement('tr');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tr.className = "border-b last:border-b-0";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tr.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td class="py-2 pr-3"&gt;${escapeHtml(t.name)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td class="py-2 pr-3 text-slate-600"&gt;${escapeHtml(t.address)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td class="py-2 pr-3 text-right font-semibold"&gt;${fmtTHB(t.rent)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td class="py-2 text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs" data-act="edit" data-id="${t.id}"&gt;แก้ไข&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="px-2 py-1 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs ml-1" data-act="del" data-id="${t.id}"&gt;ลบ&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tbody.appendChild(tr);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>tbody.querySelectorAll('button[data-act="edit"]').forEach(btn =&gt; btn.addEventListener('click', () =&gt; openTenantForm(btn.dataset.id)));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tbody.querySelectorAll('button[data-act="del"]').forEach(btn =&gt; btn.addEventListener('click', () =&gt; deleteTenant(btn.dataset.id)));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderBills() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const m = getCurrentMonthFilter();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const status = document.getElementById('billStatusFilter').value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tbody = document.getElementById('billTbody');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tbody.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.bills</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(b =&gt; b.month === m)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(b =&gt; status === 'all' ? true : (status === b.status))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sort((a,b) =&gt; (b.createdAt||"").localeCompare(a.createdAt||""))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.forEach(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const tenant = state.tenants.find(t =&gt; t.id === b.tenantId);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const tr = document.createElement('tr');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tr.className = "border-b last:border-b-0";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const badge = b.status === 'paid'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>? `&lt;span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs"&gt;ชำระแล้ว&lt;/span&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">            </span>: `&lt;span class="px-2 py-1 rounded-full bg-amber-100 text-amber-700 text-xs"&gt;ค้างชำระ&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tr.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td class="py-2 pr-3 font-mono text-xs"&gt;${escapeHtml(b.no)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td class="py-2 pr-3"&gt;${escapeHtml(tenant ? tenant.name : "-")}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td class="py-2 pr-3 text-right font-semibold"&gt;${fmtTHB(b.total)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td class="py-2 pr-3"&gt;${badge}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td class="py-2 text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs" data-id="${b.id}"&gt;เปิด&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tbody.appendChild(tr);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>tbody.querySelectorAll('button[data-id]').forEach(btn =&gt; btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.selectedBillId = btn.dataset.id;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderReceipt();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderReceipt() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bill = state.bills.find(b =&gt; b.id === state.selectedBillId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!bill) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('rNo').textContent = "-";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('rDate').textContent = "-";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('rTenant').textContent = "-";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('rAddress').textContent = "-";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('rMonth').textContent = "-";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('rStatus').textContent = "-";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('rItems').innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('rTotal').textContent = fmtTHB(0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('rNote').textContent = "ยังไม่ได้เลือกบิล";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderQR(state.settings.ppId, 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tenant = state.tenants.find(t =&gt; t.id === bill.tenantId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('rNo').textContent = bill.no;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('rDate').textContent = `วันที่: ${bill.date}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('rTenant').textContent = tenant ? tenant.name : "-";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('rAddress').textContent = tenant ? tenant.address : "-";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('rMonth').textContent = bill.month;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('rStatus').innerHTML = bill.status === 'paid'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? `&lt;span class="text-emerald-700"&gt;ชำระแล้ว&lt;/span&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: `&lt;span class="text-amber-700"&gt;ค้างชำระ&lt;/span&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const items = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "ค่าเช่า", qty: 1, unit: fmtTHB(bill.rent), total: bill.rent },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "ค่าน้ำ", qty: bill.waterUnits, unit: `${bill.waterUnits} หน่วย x ${fmtTHB(bill.waterRate)}`, total: bill.waterTotal },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "ค่าไฟ", qty: bill.elecUnits, unit: `${bill.elecUnits} หน่วย x ${fmtTHB(bill.elecRate)}`, total: bill.elecTotal },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tbody = document.getElementById('rItems');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tbody.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>items.forEach(it =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tr = document.createElement('tr');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tr.className = "border-b last:border-b-0";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tr.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="py-2 pr-3"&gt;${escapeHtml(it.name)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="py-2 pr-3 text-right"&gt;${it.qty}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="py-2 pr-3 text-right text-slate-600"&gt;${escapeHtml(it.unit)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td class="py-2 text-right font-semibold"&gt;${fmtTHB(it.total)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tbody.appendChild(tr);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('rTotal').textContent = fmtTHB(bill.total);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('ppShow').textContent = state.settings.ppId || "-";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('rNote').textContent = bill.note || "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderQR(state.settings.ppId, bill.total);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function escapeHtml(s) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return String(s ?? "")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replaceAll("&amp;","&amp;amp;")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replaceAll("&lt;","&amp;lt;")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replaceAll("&gt;","&amp;gt;")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replaceAll('"',"&amp;quot;")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replaceAll("'","&amp;#039;");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- Actions ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openTenantForm(tenantId=null) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const editing = !!tenantId;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const t = editing ? state.tenants.find(x=&gt;x.id===tenantId) : { name:"", address:"", rent:0 };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>openModal(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>editing ? "แก้ไขผู้เช่า" : "เพิ่มผู้เช่า",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="grid grid-cols-1 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="text-xs text-slate-500"&gt;ชื่อผู้เช่า&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input id="fName" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200" value="${escapeHtml(t.name)}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="text-xs text-slate-500"&gt;ที่อยู่/แปลง&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input id="fAddress" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200" value="${escapeHtml(t.address)}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="text-xs text-slate-500"&gt;ค่าเช่าต่อเดือน (บาท)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input id="fRent" type="number" min="0" step="0.01" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200" value="${Number(t.rent||0)}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>[</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mkBtn("ยกเลิก", "border border-slate-200 hover:bg-slate-50", closeModal),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mkBtn("บันทึก", "bg-slate-900 text-white hover:bg-slate-800", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const name = document.getElementById('fName').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const address = document.getElementById('fAddress').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rent = Number(document.getElementById('fRent').value || 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!name) return alert("กรุณากรอกชื่อผู้เช่า");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (editing) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>t.name = name; t.address = address; t.rent = rent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>state.tenants.push({ id: crypto.randomUUID(), name, address, rent });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>closeModal();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>refresh();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function deleteTenant(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const t = state.tenants.find(x=&gt;x.id===id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!t) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!confirm(`ลบผู้เช่า: ${t.name} ?`)) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// also remove bills of this tenant</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.bills = state.bills.filter(b =&gt; b.tenantId !== id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.tenants = state.tenants.filter(x=&gt;x.id!==id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (state.selectedBillId &amp;&amp; !state.bills.some(b =&gt; b.id === state.selectedBillId)) state.selectedBillId = null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>refresh();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function nextBillNo(month) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const seq = (state.billSeqByMonth[month] || 0) + 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.billSeqByMonth[month] = seq;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Format: INV-YYYYMM-###</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ym = month.replace('-','');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return `INV-${ym}-${pad(seq,3)}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openBillForm() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const m = getCurrentMonthFilter();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (state.tenants.length === 0) return alert("ยังไม่มีผู้เช่า กรุณาเพิ่มผู้เช่าก่อน");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tenantOptions = state.tenants.map(t =&gt; `&lt;option value="${t.id}"&gt;${escapeHtml(t.name)} • ${escapeHtml(t.address)} • ค่าเช่า ${fmtTHB(t.rent)}&lt;/option&gt;`).join("");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>openModal(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"สร้างบิลใหม่",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="grid grid-cols-1 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="text-xs text-slate-500"&gt;เดือนรอบบิล&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input id="bMonth" type="month" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200" value="${m}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="text-xs text-slate-500"&gt;เลือกผู้เช่า&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;select id="bTenant" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200"&gt;${tenantOptions}&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label class="text-xs text-slate-500"&gt;หน่วยน้ำ (เดือนนี้)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input id="bWater" type="number" min="0" step="0.01" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200" value="0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label class="text-xs text-slate-500"&gt;หน่วยไฟ (เดือนนี้)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input id="bElec" type="number" min="0" step="0.01" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200" value="0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="text-xs text-slate-500"&gt;หมายเหตุ (ถ้ามี)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input id="bNote" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200" placeholder="เช่น ชำระภายในวันที่ ..."&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-xs text-slate-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>เรท: น้ำ ${fmtTHB(state.settings.waterRate)}/หน่วย • ไฟ ${fmtTHB(state.settings.elecRate)}/หน่วย</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>[</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mkBtn("ยกเลิก", "border border-slate-200 hover:bg-slate-50", closeModal),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mkBtn("สร้างบิล", "bg-emerald-600 text-white hover:bg-emerald-500", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const month = document.getElementById('bMonth').value || monthISO();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const tenantId = document.getElementById('bTenant').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const waterUnits = Number(document.getElementById('bWater').value || 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const elecUnits = Number(document.getElementById('bElec').value || 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const note = document.getElementById('bNote').value.trim();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const tenant = state.tenants.find(t =&gt; t.id === tenantId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!tenant) return alert("เลือกผู้เช่าไม่ถูกต้อง");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const waterRate = Number(state.settings.waterRate || 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const elecRate = Number(state.settings.elecRate || 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rent = Number(tenant.rent || 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const waterTotal = waterUnits * waterRate;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const elecTotal = elecUnits * elecRate;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const total = rent + waterTotal + elecTotal;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const bill = {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>id: crypto.randomUUID(),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>no: nextBillNo(month),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>date: todayISO(),</p>
+<p class="p1"><span class="Apple-converted-space">              </span>month,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>tenantId,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>rent,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>waterUnits,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>elecUnits,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>waterRate,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>elecRate,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>waterTotal,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>elecTotal,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>total,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>status: 'unpaid',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>note,</p>
+<p class="p1"><span class="Apple-converted-space">              </span>createdAt: new Date().toISOString()</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.bills.push(bill);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.selectedBillId = bill.id;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>closeModal();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>refresh();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function mkBtn(text, cls, onClick) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const b = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>b.className = `px-3 py-2 rounded-xl text-sm ${cls}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>b.textContent = text;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>b.addEventListener('click', onClick);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return b;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function markSelected(status) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bill = state.bills.find(b =&gt; b.id === state.selectedBillId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!bill) return alert("ยังไม่ได้เลือกบิล");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bill.status = status;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>refresh();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function printReceipt() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bill = state.bills.find(b =&gt; b.id === state.selectedBillId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!bill) return alert("ยังไม่ได้เลือกบิล");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.print();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveSettingsFromUI() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.settings.waterRate = Number(document.getElementById('waterRate').value || 0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.settings.elecRate = Number(document.getElementById('elecRate').value || 0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.settings.ppId = document.getElementById('ppId').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>refresh();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function exportJSON() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.download = `rental-dashboard-export-${todayISO()}.json`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function importJSON(file) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reader.onload = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const imported = JSON.parse(reader.result);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// minimal validation</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>...structuredClone(defaultState),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>...imported,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>settings: { ...defaultState.settings, ...(imported.settings||{}) },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tenants: Array.isArray(imported.tenants) ? imported.tenants : [],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bills: Array.isArray(imported.bills) ? imported.bills : [],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>billSeqByMonth: imported.billSeqByMonth || {},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedBillId: imported.selectedBillId || null</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p1"><span class="Apple-converted-space">          </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>refresh();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alert("Import สำเร็จ");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alert("ไฟล์ไม่ถูกต้อง");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reader.readAsText(file);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- Refresh ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function refresh() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setSettingsUI();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>computeKPIs();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderTenants();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderBills();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderReceipt();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ---------- Init ----------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('modalClose').addEventListener('click', closeModal);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btnAddTenant').addEventListener('click', () =&gt; openTenantForm());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btnNewBill').addEventListener('click', openBillForm);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btnSaveSettings').addEventListener('click', saveSettingsFromUI);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('tenantSearch').addEventListener('input', renderTenants);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('billStatusFilter').addEventListener('change', renderBills);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btnPrint').addEventListener('click', printReceipt);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btnMarkPaid').addEventListener('click', () =&gt; markSelected('paid'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btnMarkUnpaid').addEventListener('click', () =&gt; markSelected('unpaid'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btnExport').addEventListener('click', exportJSON);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('importFile').addEventListener('change', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const f = e.target.files?.[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (f) importJSON(f);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e.target.value = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// set default month</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('billMonth').value = monthISO();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('billMonth').addEventListener('change', () =&gt; { refresh(); });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>refresh();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Print: print only receipt section */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media print {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>header, main &gt; section:not(#receiptSection) { display:none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body { background: white !important; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#receipt { page-break-inside: avoid; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* hide buttons */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>button, input, select, label { display:none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>main { padding: 0 !important; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#receipt { margin-top: 0 !important; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
